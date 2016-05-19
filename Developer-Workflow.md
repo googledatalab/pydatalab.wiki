@@ -1,7 +1,7 @@
-Thanks for contributing to the DataLab project.
+Thanks for contributing to the datalab project.
 
 # Recommended Git Flow
-All DataLab contributions are made via GitHub pull requests. Contributors are expected to adopt the rebase-and-squash based GitHub Flow, so that the repository maintains a clean history, while allowing you to work in parallel and make use of the GitHub features for code review.
+All contributions are made via GitHub pull requests. Contributors are expected to adopt the rebase-and-squash based GitHub Flow, so that the repository maintains a clean history, while allowing you to work in parallel and make use of the GitHub features for code review.
 
 ## Git Basics
 If you need an intro or refresher on git, some content to check out:
