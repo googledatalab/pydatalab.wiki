@@ -1,6 +1,6 @@
 Welcome to the wiki for the dataLab package. This wiki provides information about the project, and working within its repository.
 
-# Using dataLab
+# Using the datalab Package
 * [Getting Started](Getting-Started)
 * [Release Announcements](Release-Info)
 
