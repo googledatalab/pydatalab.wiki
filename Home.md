@@ -9,6 +9,6 @@ Welcome to the wiki for the dataLab package. This wiki provides information abou
 * [Ideas for Contributing](Contribution-Ideas)
 
 # Resources
-* [Developer Workflow](https://github.com/GoogleCloudPlatform/datalab/wiki/Developer-Workflow)
+* [Developer Workflow](Developer-Workflow)
 * [Python API documentation] (http://googlecloudplatform.github.io/datalab/)
 
