@@ -7,6 +7,7 @@ Welcome to the wiki for the dataLab package. This wiki provides information abou
 # Contributing to the datalab Package
 * [About Contributing](Contributing)
 * [Ideas for Contributing](Contribution-Ideas)
+* [Understanding the Code](Code-Overview)
 
 # Resources
 * [Developer Workflow](Developer-Workflow)
