@@ -4,7 +4,7 @@ Welcome to the wiki for the dataLab package. This wiki provides information abou
 * [Getting Started](Getting-Started)
 * [Release Announcements](Release-Info)
 
-# Contributing to DataLab
+# Contributing to the datalab Package
 * [About Contributing](Contributing)
 * [Ideas for Contributing](Contribution-Ideas)
 
