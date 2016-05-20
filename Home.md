@@ -1,4 +1,4 @@
-Welcome to the wiki for the dataLab package. This wiki provides information about the project, and working within its repository.
+Welcome to the wiki for the Google `datalab` package. This wiki provides information about the project, and working within its repository.
 
 # Using the datalab Package
 * [Getting Started](Getting-Started)
