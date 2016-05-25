@@ -16,7 +16,7 @@ Welcome to the wiki for the Google `datalab` package. This wiki provides informa
 * [Authentication](Auth-for-Google-Services)
 * [SQL Modules and Variable Expansion](SQL-Modules-and-Variable-Expansion)
 * [UDFs](UDFs)
-* [Charting](Charting)
+* [Charting and Chart Controls](Charting-and-Chart-Controls)
 
 # Resources
 * [Developer Workflow](Developer-Workflow)
