@@ -1,0 +1,1 @@
+If you are using the Dockerized version of Google Cloud Datalab you should also read how [it manages authentication](https://github.com/GoogleCloudPlatform/datalab/wiki/User-Authentication)
