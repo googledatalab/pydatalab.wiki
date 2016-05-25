@@ -7,7 +7,14 @@ Welcome to the wiki for the Google `datalab` package. This wiki provides informa
 # Contributing to the datalab Package
 * [About Contributing](Contributing)
 * [Ideas for Contributing](Contribution-Ideas)
-* [Understanding the Code](Code-Overview)
+
+# Understanding/Extending the Code
+* [Module Overview](Code-Overview)
+* [Adding New Line and Cell Magics](Add-Magics)
+* [Asynchronous Methods and Jobs](Async)
+* [Authentication](Auth)
+* [SQL Modules and Variable Expansion](SqlModules)
+* [UDFs](UDFs)
 
 # Resources
 * [Developer Workflow](Developer-Workflow)
