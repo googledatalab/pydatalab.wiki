@@ -6,8 +6,8 @@ The `datalab` package comprises a number of modules:
 - `datalab.context.commands` - IPython magics for enumerating projects and for setting a default project;
 - `datalab.data` - Python classes and functions for defining [SQL modules](SQLModules) and working with CSV files;
 - `datalab.data.commands` - IPython magics for working with SQL and CSV files;
-- `datalab.kernel` - a Jupyter kernel extension for using the datalab package in Jupyter; primarily responsible for importing all the `datalab.*.commands` pacakages and registering their magics;
-- `datalab.notebook` - an IPython notebook extension, primarily responsible for installing some Javascript and CSS files used for charting, etc, by the Python code;
+- `datalab.kernel` - a [Jupyter kernel extension](Jupyter-Kernel-and-Notebook-Extensions) for using the datalab package in Jupyter; primarily responsible for importing all the `datalab.*.commands` pacakages and registering their magics;
+- `datalab.notebook` - an [IPython notebook extension](Jupyter-Kernel-and-Notebook-Extensions), primarily responsible for installing some Javascript and CSS files used for charting, etc, by the Python code;
 - `datalab.storage` - Python classes and functions for working with  [Google Cloud Storage](https://cloud.google.com/storage/) (GCS);
 - `datalab.storage.commands` - IPython magics for working with GCS;
 - `datalab.utils` - a collection of utility classes and functions used in support of the other modules;
