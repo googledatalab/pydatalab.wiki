@@ -10,11 +10,13 @@ Welcome to the wiki for the Google `datalab` package. This wiki provides informa
 
 # Understanding/Extending the Code
 * [Module Overview](Code-Overview)
+* [Jupyter Kernel and Notebook Extensions](Extensions)
 * [Adding New Line and Cell Magics](Add-Magics)
 * [Asynchronous Methods and Jobs](Async)
 * [Authentication](Auth)
 * [SQL Modules and Variable Expansion](SqlModules)
 * [UDFs](UDFs)
+* [Charting](Charting)
 
 # Resources
 * [Developer Workflow](Developer-Workflow)
