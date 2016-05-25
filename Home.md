@@ -9,7 +9,7 @@ Welcome to the wiki for the Google `datalab` package. This wiki provides informa
 * [Ideas for Contributing](Contribution-Ideas)
 
 # Understanding/Extending the Code
-* [Module Overview](Code-Overview)
+* [Module Overview](Module-Overview)
 * [Jupyter Kernel and Notebook Extensions](Jupyter-Kernel-and-Notebook-Extensions)
 * [Adding New Line and Cell Magics](Adding-New-Line-and-Cell-Magics)
 * [Asynchronous Methods and Jobs](Asynchronous-Methods-and-Jobs)
