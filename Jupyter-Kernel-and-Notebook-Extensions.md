@@ -3,7 +3,7 @@ Jupyter offers a number of different extension mechanisms. A good overview can b
 The `datalab` package makes use of a kernel extension for extending the notebook with new line and cell magics,
 and a notebook extension which is really just (ab)used as a way to install a number of Javascript files in a location that Jupyter can find them.
 
-The notebook extension needs to be installed once, which is done with:
+The notebook extension needs to be installed once (after installing the datalab package), which is done with:
 
     jupyter nbextension install --py datalab.notebook --sys-prefix
 
