@@ -21,6 +21,6 @@ That copies the files from `datalab/notebook/static` to a place where they can b
 
 This is the magic that allows us to do a `require(['datalab/charting'],...)` and have the request remapped to the right place for Jupyter to find the `charting.js` file.
 
-The kernel extension can be loaded with `%loadext datalab.kernel` within a notebook, or via your config file (
+The kernel extension can be loaded with `%loadext datalab.kernel` within a notebook, or via your config file
 as described [here](https://github.com/googledatalab/datalab/wiki/Getting-Started). This loads Python code (that can be found in the various `datalab.*.commands` modules) to register the cell and line magics used by Datalab. For more information on those see [here](https://github.com/googledatalab/datalab/wiki/Adding-New-Line-and-Cell-Magics).
  
