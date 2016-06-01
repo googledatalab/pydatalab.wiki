@@ -13,15 +13,15 @@ asynchronous Jobs, namely `@async_function` and `@async_method`. If you use thes
 
 will define an asynchronous function to double a number. In this case of course this is overkill, but it serves to illustrate the point. To call this function we would use something like:
 
-   job = double(10)
-   while !job.is_complete():
-     # Do something else
-     print "waiting..."
+    job = double(10)
+    while !job.is_complete():
+      # Do something else
+      print "waiting..."
 
-   if job.failed():
-     print "Failed! %s" % (', '.join(job.errors))
-   else:
-    print job.result()
+    if job.failed():
+      print "Failed! %s" % (', '.join(job.errors))
+    else:
+     print job.result()
 
 
 
