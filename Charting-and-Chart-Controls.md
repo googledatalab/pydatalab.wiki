@@ -36,5 +36,3 @@ Some things that are worth considering in the future for the charts subsystem:
 - it may make sense to rebuild the chart system using `ipywidgets`. Right now `ipywidgets` isn't working 100% in Datalab; possible due to CSS issues. It is close though. The benefit here is that ipywidgets has a number of existing control types that we could use instead of building our own.
 - an interesting recent project on Github that provides similar functionality but with a different idiom is [this](https://github.com/Dfenestrator/GooPyCharts).
 
-
-- changing to ipywidgets in future?
