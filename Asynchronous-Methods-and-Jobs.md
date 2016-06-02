@@ -23,5 +23,5 @@ will define an asynchronous function to double a number. In this case of course 
     else:
      print job.result()
 
-
+Note that Datalab currently does not support any of the IPython parallel programming features. If that changes in future then Jobs should perhaps be reimplemented in terms of that framework.
 
