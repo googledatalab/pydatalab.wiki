@@ -13,6 +13,78 @@ charts.
 
 # Chart controls
 
+It is possible to add controls to a chart. Changing the value of the control will change the value of a bound variable and re-execute the chart code; if the chart is plotting the result of a query that has a reference to
+the variable(s) in it then the query results will be changed and likewise the plot will update.
+
+The chart code keeps a cache of the data that is plotted, keyed off the value of any control variables. This 
+can improve performance considerably if viewing a previously viewed chart/variable combination, but there is
+no current limit on the size of the cache, so there is some risk of memory exhaustion.
+
+The controls are specified by YAML in the body of the %chart cell (handled by `_utils/parse_control_options` in `datalab.utils.commands`). The different types currently supported are set, picker, textbox, checkbox and slider. As this area is usually used to pass options to Google Charts, the controls must all be specified in a `variables` list. For example, if we define the SQL module `natality` thus:
+
+    %%sql -m natality
+    
+    state='WA'
+    married=True
+    
+    SELECT mother_age, COUNT(*) AS count FROM [publicdata:samples.natality]
+    WHERE state==$state AND mother_married==$married
+    GROUP BY mother_age
+    ORDER BY mother_age
+
+We can use the cell below to chart it:
+
+    %chart columns -d natality
+    title: Births by Age of Mother
+    hAxis:
+      title: Age
+    variables:
+      state:
+        type: picker
+        choices: [AZ, TX, WA]
+      married:
+        type: boolean
+
+This gives us a drop-down picker bound to the `state` variable allowing us to choose between three states,
+as well as a checkbox bound to the `married` variable.
+Note that for the `checkbox` we did not specify the control type; `checkbox` is the default
+if the variable type is Boolean. Similarly, `textbox` is the default control type for string variables (whether
+that be because we specified the `type` field or because we specified no type, just a value), and `set` is
+the default control type for list variables.
+
+In general, each control will have a name, which should be the same as the variable to which it is bound,
+an optional `type`, an optional `label` (if not specified the variable name will be used), an optional
+initial `value`, and then some type-specific attributes:
+
+- for picker and set (which is a multi-picker), a list of `choices`
+- for slider, a `min` and `max`
+
+For `set` or `picker` controls it is possible to specify the set of choices in the YAML or in the %sql cell.
+For example, we could declare the variable in the %sql module like this:
+
+    %%sql -m natality
+    
+    state = ['AZ', 'TX', 'WA']
+    married=True
+    
+    SELECT mother_age, COUNT(*) AS count FROM [publicdata:samples.natality]
+    WHERE state IN $state AND mother_married==$married
+    GROUP BY mother_age
+    ORDER BY mother_age
+
+and then just do this:
+
+    %chart columns -d natality
+    title: Births by Age of Mother
+    hAxis:
+      title: Age
+    variables:
+      state:
+        type set
+      married:
+        type: boolean
+
+
 # Improving the Help
 
 One of the complaints we have had about the charts subsystem is that it is not very easy to figure out how 
