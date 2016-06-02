@@ -27,8 +27,39 @@ The basic skeleton of a UDF in Datalab looks like:
       });
     }
 
+Strictly speaking, the types are not needed for the input row, so we could have used:
+
+     * @param {{timestamp, label, count, weight}} r
+
+but it is good practice to include them.
+
 To apply this UDF to a table `[foo]` we can use:
 
     %%sql 
     SELECT * FROM sample_udf([foo])
+
+The rest of this section will consider what is going on under the hood.
+
+The %udf magic parses the cell and creates a variable named `sample_udf` in the notebook, referencing a `datalab.bigquery.UDF` class instance. This object in turn contains a number of fields:
+
+* `_name`: the name of the UDF;
+* `_implementation`: a string containing the body of the UDF function;
+* `_support_code`: a string containing the Javascript code for any other functions defined in the cell; as mentioned before it is possible to include and call support functions from the main UDF;
+* `_imports`: the support functions do not need to be explicitly contained in the cell. They could be in a Javascript file stored in GCS and referenced via an `@import` docstring. This member holds the list of such import URLs;
+* `_code`: this is a string containing the inline support code and the necessary call to `defineFunction`; it is what is needed to be passed to BigQuery along with the `_code` and `_imports` to use the UDF.
+
+When parsing a query defined in a `%sql` cell, Datalab looks for calls to UDFs, and try to resolve them. If the `%sql` cell is meant to be executed immediately (i.e. no -m/--module argument) then it will try to resolve these using the notebook execution context; otherwise it will use the UDFs passed in to the `Query` constructor with the `udfs` parameter or any other UDFs that are passed in as named arguments to the Query. That is, the `%sql` cell above could be implemented with:
+
+    %%sql -m sample_query
+    SELECT * FROM sample_udf([foo])
+
+and then either:
+
+    import datalab.bigquery as bq
+    bq.Query(sample_query, udfs=[sample_udf]).results()
+
+or:
+
+    import datalab.bigquery as bq
+    bq.Query(sample_query, sample_udf=sample_udf).results()
 
