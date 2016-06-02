@@ -38,8 +38,6 @@ To apply this UDF to a table `[foo]` we can use:
     %%sql 
     SELECT * FROM sample_udf([foo])
 
-The rest of this section will consider what is going on under the hood.
-
 The %udf magic parses the cell and creates a variable named `sample_udf` in the notebook, referencing a `datalab.bigquery.UDF` class instance. This object in turn contains a number of fields:
 
 * `_name`: the name of the UDF;
