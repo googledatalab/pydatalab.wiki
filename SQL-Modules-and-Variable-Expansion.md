@@ -18,11 +18,33 @@ The argparser is built by finding the start of the first query statement, and tr
 
 will result in a `-x` argument being defined with a default value of 3.
 
-The special predefined helper functions are `source` and `datestring`.
+The special predefined helper functions `datestring` and `source` provide a way of generating arguments that map to table names or tables that can be bound to variables in the query. `datestring` takes a `format` argument and an `offset` argument (both strings); it gets a datetime, applies the `offset`, and uses that to generate a string based on the `format`, assigning the result to the variable. When binding to such a variable you would actually supply the initial datetime formatted with "%Y%m%d", or use one of the special strings "today", "yesterday", or "now".
 
-TODO: variable/UDF expansion
+For example:
 
+    when = datestring("%Y-%m-%d", "-1d")
 
+would create a `--when` argument in the parser that could be applied using:
 
+    --when 20160228
 
- 
+to get:
+
+    "2016-02-27"
+
+Similarly:
+
+    --when=yesterday
+
+would result in a "%Y-%m-%d" formatted date for the day before yesterday.
+
+Offsets can be specified with + or -, followed by a number, and a unit, like 'd' for days, 'h' for hours, etc. The offset can also use a comma-separated list of offsets that will be applied in order.
+
+The logic for handling this is in `datalab.data._sql.py` in the function `_date`.
+
+The `source` function is similar except that after resolving to a string it will then further try to resolve
+to a BigQuery table with that name. This makes it useful for writing query statements that act on log files,
+for example (e.g. we might use something like:
+
+    yesterdays_logs = source("myproject:mydataset.logfile-%Y%m%d", "-1d")
+
