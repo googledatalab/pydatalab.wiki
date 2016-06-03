@@ -48,3 +48,14 @@ for example (e.g. we might use something like:
 
     yesterdays_logs = source("myproject:mydataset.logfile-%Y%m%d", "-1d")
 
+Arguments can be passed to queries as YAML in cells like `%bigquery execute`, or as named arguments or a dictionary named `values` when instantiating a `datalab.bigquery.Query` object. Variable expansion is handled by
+`datalab.data.SqlModule.expand` (note UDF references are handled separately; see the UDF section in the wiki 
+more on that). When expanding the variables any values specified explicitly (via YAML etc) are turned into a
+pseudo command line that is parsed by the argparser for the SQL module; this will handle any `source` or
+`datestring` arguments as well as supply default values for the arguments not passed explicitly. The resulting
+dictionary is then used for variable expansion, including expanding any nested query references. 
+
+When using nested queries only the outermost argparser is called which is why an outer query cell needs to redefine variables used in a nested query reference that is defined in a different cell; the outer argparser will not know about those arguments otherwise and will report them as invalid.
+
+
+
