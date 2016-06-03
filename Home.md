@@ -13,7 +13,6 @@ Welcome to the wiki for the Google `datalab` package. This wiki provides informa
 * [Jupyter Kernel and Notebook Extensions](Jupyter-Kernel-and-Notebook-Extensions)
 * [Adding New Line and Cell Magics](Adding-New-Line-and-Cell-Magics)
 * [Asynchronous Methods and Jobs](Asynchronous-Methods-and-Jobs)
-* [Authentication](Auth-for-Google-Services)
 * [SQL Modules and Variable Expansion](SQL-Modules-and-Variable-Expansion)
 * [UDFs](UDFs)
 * [Charting and Chart Controls](Charting-and-Chart-Controls)
