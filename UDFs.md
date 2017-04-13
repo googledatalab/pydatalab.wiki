@@ -1,3 +1,7 @@
+Note: this page is about the legacy `%bigquery udf` magic, which is being deprecated as of the v1.0 release. Please see the migration guide page [here](https://github.com/googledatalab/pydatalab/wiki/%60datalab%60-to-%60google.datalab%60-Migration-Guide).
+
+-------
+
 Datalab supports Javascript [user-defined functions (UDFs) for BigQuery](https://cloud.google.com/bigquery/user-defined-functions). UDFs are Javascript functions that take a row object and emitter function as input, perform some computation, and then call the emitter function to output a resulting transformed row object (or possibly multiple rows). A UDF is thus similar to the Map function in a MapReduce.
 
 The BigQuery UDF documentation explains that a `defineFunction()` call is needed to define a UDF, including its input fields, output schema, and so forth. Datalab is a bit simpler; it makes use of jsdoc-style `@param` comments to achieve the same result. Also note that a UDF function should not have a name or be assigned to a variable. It should ideally be stateless, as you cannot guarantee consistency of state across multiple nodes, but you can call support functions.
