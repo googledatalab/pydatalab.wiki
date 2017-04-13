@@ -2,7 +2,7 @@ Welcome to the wiki for the Google `datalab` package. This wiki provides informa
 
 # Using the datalab Package
 * [Getting Started](Getting-Started)
-* [Release Announcements](Release-Info)
+* [Release Announcements](https://github.com/googledatalab/pydatalab/releases)
 
 # Contributing to the datalab Package
 * [About Contributing](Contributing)
