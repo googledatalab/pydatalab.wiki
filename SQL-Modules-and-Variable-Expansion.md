@@ -1,3 +1,7 @@
+Note: the `%sql` magic is being deprecated as of the v1.0 release. Please see the migration guide page [here](https://github.com/googledatalab/pydatalab/wiki/%60datalab%60-to-%60google.datalab%60-Migration-Guide).
+
+-------
+
 The `%sql` cell magic serves two purposes:
 
 - executing a SQL query statement immediately (if the `-m/--module` argument is omitted);
