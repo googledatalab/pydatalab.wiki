@@ -19,5 +19,5 @@ Welcome to the wiki for the Google `datalab` package. This wiki provides informa
 
 # Resources
 * [Developer Workflow](Developer-Workflow)
-* [Python API documentation] (http://googlecloudplatform.github.io/datalab/)
+* [Python API documentation](http://googledatalab.github.io/pydatalab/)
 
