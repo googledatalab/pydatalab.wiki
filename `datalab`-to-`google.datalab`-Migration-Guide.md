@@ -43,17 +43,6 @@ query.execute(sampling=Sampling.random(percent=2))
 
 ## Other API Changes
 
-* `Context` moved to top-level `google.datalab`, and all `project_id` and `credentials` arguments now default to using the global settings under the `Context.default()` variable, unless a `Context` variable is passed in.
+* `Context` moved to top-level `google.datalab`, and all `project_id` and `credentials` arguments now default to using the global settings under the `Context.default()` variable, unless a `Context` variable is passed in. To set a config property (e.g. bigquery billing tier), you can do: `Context.default().set_config({'bigquery_billing_tier': 2})`.
 
 * `Project` and `Projects` modules have been removed, their functionality now being part of `utils`.
-
-
-
-
-
-
-
-
-
-
-
